@@ -1,6 +1,6 @@
 # CDWAgent
 
-Current version: **0.7.0**. Small queries stay on MCP; long queries and full
+Current version: **0.7.1**. Small queries stay on MCP; long queries and full
 exports run as monitored local jobs without tying up an MCP request.
 
 ## Install in BioRouter
@@ -334,12 +334,56 @@ use database accounts restricted to read access. See
 - The read-only SQL validation provides a defense-in-depth layer but should **not be the sole security control**. Database-level permissions and network controls should be configured independently.
 - Clinical data accessed through this tool is **de-identified** per the source data warehouse configuration. Users must not attempt to re-identify patients.
 
+## Provenance and credits
+
+Made by the Baranzini Lab (Wanjun Gu, UCSF).
+
+Original work of the Baranzini Lab.
+
+### Sources
+
+| Source | Version or commit | Licence | Credit and people | Use and what |
+| --- | --- | --- | --- | --- |
+| [keyring](https://github.com/jaraco/keyring) | version 25.7.0 | MIT | Kang Zhang and Jason R. Coombs | installed as a dependency: Python dependency: the operating system keyring the standalone command line keeps its credential profile in |
+| [FastMCP](https://github.com/PrefectHQ/fastmcp) | version 4.0.10 | Apache-2.0 | Prefect | installed as a dependency: Python dependency: the MCP server framework the extension runs on |
+| [Pydantic](https://github.com/pydantic/pydantic) | version 2.13.5 | MIT | Pydantic Services Inc. and individual contributors | installed as a dependency: Python dependency: the configuration models and the schemas of the tools' arguments |
+| [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) | version 2.2.0 | MIT | Anthropic, PBC | installed as a dependency: Python dependency: the MCP types (mcp.types) the tools return and annotate; FastMCP installs it |
+| [pymssql](https://github.com/pymssql/pymssql) | version 2.4.2 | LGPL-2.1-or-later | Joon-cheol Park, Damien Churchill and Mikhail Terekhov | installed as a dependency: Python dependency: the Microsoft SQL Server client the queries run through |
+| [filelock](https://github.com/tox-dev/py-filelock) | version 3.32.7 | MIT | Bernát Gábor and contributors | installed as a dependency: Python dependency: the file locks of the query jobs |
+| [sqlglot](https://github.com/tobymao/sqlglot) | version 28.10.1 | MIT | Toby Mao | installed as a dependency: Python dependency: the SQL parser the read-only query check uses |
+
+### Data and services
+
+| Data or service | Kind | Provider | Terms | How it is used | Citation |
+| --- | --- | --- | --- | --- | --- |
+| [UCSF Epic Caboodle CDW, de-identified (database CDW_NEW, schema deid_uf)](https://data.ucsf.edu/research/ucsf-data) | dataset | University of California, San Francisco (UCSF Health DEID Clinical Data Warehouse) | Access is subject to UCSF Information Commons terms and authorization for the specific data and use (UCSF Clinical Data page, reviewed 2026-11-27) | read at run time |  |
+| [cTAKES note concepts (note_concepts, note_concepts_sdoh)](https://data.ucsf.edu/research/ucsf-data) | dataset | University of California, San Francisco (UCSF DEID Notes extracts, concepts from Apache cTAKES) | Access is subject to UCSF Information Commons terms and authorization for the specific data and use (UCSF Clinical Data page, reviewed 2026-11-27) | read at run time |  |
+| [Clinical note text and metadata (note_text, note_metadata)](https://data.ucsf.edu/research/ucsf-data) | dataset | University of California, San Francisco (UCSF DEID Notes) | Access is subject to UCSF Information Commons terms and authorization for the specific data and use (UCSF Clinical Data page, reviewed 2026-11-27) | read at run time |  |
+| [The UCSF OMOP_DEID person table, used only to match a patient across the two databases](https://data.ucsf.edu/research/ucsf-data) | dataset | University of California, San Francisco (UCSF DEID OMOP) | Access is subject to UCSF Information Commons terms and authorization for the specific data and use (UCSF Clinical Data page, reviewed 2026-11-27) | read at run time |  |
+| [Data dictionary of 139 tables and about 5,000 columns (src/cdwagent/data/schema_reference.json)](https://data.ucsf.edu/research/ucsf-data) | dataset | University of California, San Francisco: derived from its Epic Caboodle data dictionary (Caboodle is Epic Systems Corporation's data warehouse) | Wanjun Gu (Baranzini Lab, UCSF) reported on 2026-11-27 that UCSF and Epic permitted publication of the derived dictionary in the public extension. The source Caboodle dictionary (.xlsx) stays under institutional control and is not in the repository, as CDWAgent's README says (recorded 2026-11-27) | derived and bundled: the README says the JSON is derived from the institution's Epic Caboodle data dictionary (.xlsx), which stays under institutional control and is not in the repository |  |
+
+### References
+
+| Reference | Credit | Citation or note |
+| --- | --- | --- |
+| [MedCP](https://github.com/BaranziniLab/MedCP) | Baranzini Lab, UCSF | the lab's own architecture template (CDWAgent's README, Acknowledgments) |
+| [UCSFOMOPAgent](https://github.com/BaranziniLab/UCSFOMOPAgent) | Baranzini Lab, UCSF | the lab's sibling agent for the OMOP CDM, which CDWAgent is designed to pair with (CDWAgent's README, Acknowledgments) |
+
+### Contributors
+
+- Gianmarco Bellucci, Baranzini Lab, UCSF: author
+- Wanjun Gu, Baranzini Lab, UCSF: author
+
+The copyright lines and licences of the components above are in `NOTICE`.
+
+Curated and organized by Wanjun Gu, Baranzini Lab, UCSF.
+
 ## License
 
-MIT
+Apache-2.0. See `LICENSE` and `NOTICE`.
 
 ## Acknowledgments
 
-- [**MedCP**](https://github.com/BaranziniLab/MedCP) — architecture template by the UCSF Baranzini Lab.
-- [**UCSFOMOPAgent**](https://github.com/BaranziniLab/UCSFOMOPAgent) — sibling agent for the OMOP CDM, which CDWAgent is designed to pair with inside BioRouter.
-- [**BioRouter**](https://github.com/BaranziniLab/BioRouter) — agent framework (a fork of Block's Goose) that coordinates clinical MCP agents.
+- [**MedCP**](https://github.com/BaranziniLab/MedCP): architecture template by the UCSF Baranzini Lab.
+- [**UCSFOMOPAgent**](https://github.com/BaranziniLab/UCSFOMOPAgent): sibling agent for the OMOP CDM, which CDWAgent is designed to pair with inside BioRouter.
+- [**Biorouter**](https://github.com/BaranziniLab/biorouter): the agent framework that coordinates clinical MCP agents. It was derived from the former upstream, whose licence attribution Biorouter's `NOTICE` keeps.
