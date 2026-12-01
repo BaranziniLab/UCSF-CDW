@@ -2,7 +2,7 @@
   "name": "cdwagent",
   "display_name": "CDWAgent",
   "description": "Read-only MCP access to UCSF Epic Caboodle Clinical Data Warehouse.",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "entry_point": "cdwagent",
   "repository": "https://github.com/BaranziniLab/CDWAgent",
   "tools_count": 28,
@@ -67,5 +67,10 @@
       "name": "cdwagent-query-jobs",
       "description": "Plan and monitor read-only background database exports without MCP timeouts."
     }
-  ]
+  ],
+  "credits": {
+    "origin": "in-house",
+    "line": "Made by the Baranzini Lab (Wanjun Gu, UCSF).",
+    "curated_by": "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
+  }
 }
