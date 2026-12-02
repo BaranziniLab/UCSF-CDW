@@ -1,12 +1,14 @@
-# CDWAgent
+# UCSF CDW
 
-Current version: **0.7.1**. Small queries stay on MCP; long queries and full
+A Biorouter extension for the UCSF Clinical Data Warehouse.
+
+Current version: **0.7.2**. Small queries stay on MCP; long queries and full
 exports run as monitored local jobs without tying up an MCP request.
 
 ## Install in BioRouter
 
-1. Download **[cdwagent.brxt](https://github.com/BaranziniLab/CDWAgent/releases/latest/download/cdwagent.brxt)**
-   from [Releases](https://github.com/BaranziniLab/CDWAgent/releases/latest).
+1. Download **[cdwagent.brxt](https://github.com/BaranziniLab/biorouter-ucsf-cdw/releases/latest/download/cdwagent.brxt)**
+   from [Releases](https://github.com/BaranziniLab/biorouter-ucsf-cdw/releases/latest).
    The same current bundle is committed under [extensions/](extensions/).
 2. In BioRouter, open **Extensions → Add extension**, select the BRXT and install.
    BioRouter creates the Python environment; `uv` and Python 3.11+ are required.
@@ -79,7 +81,7 @@ To rebuild the tracked bundle: `uv run python scripts/build_brxt.py`.
 
 An MCP (Model Context Protocol) server that exposes a de-identified **Epic Caboodle Clinical Data Warehouse** (SQL Server) to [**BioRouter**](https://github.com/BaranziniLab/BioRouter).
 
-Built for clinical researchers who need natural-language access to EHR data without writing SQL. Designed as a sibling of [UCSFOMOPAgent](https://github.com/BaranziniLab/UCSFOMOPAgent): CDWAgent targets the UF Epic Caboodle schema while OMOPAgent targets the OHDSI/OMOP common data model. Both can be enabled in the same BioRouter session — tool names are namespace-prefixed to prevent collision, and CDWAgent includes a `crossmap_patient` tool that resolves OMOP `person_id` values to CDW `PatientDurableKey`.
+Built for clinical researchers who need natural-language access to EHR data without writing SQL. Designed as a sibling of [UCSF OMOP](https://github.com/BaranziniLab/biorouter-ucsf-omop): UCSF CDW targets the UF Epic Caboodle schema while UCSF OMOP targets the OHDSI/OMOP common data model. Both can be enabled in the same BioRouter session. Tool names are namespace-prefixed to prevent collision, and UCSF CDW includes a `crossmap_patient` tool that resolves OMOP `person_id` values to CDW `PatientDurableKey`.
 
 Architecture is based on the [MedCP](https://github.com/BaranziniLab/MedCP) template by the UCSF Baranzini Lab, with a modular tool registry, expanded clinical tools, and no knowledge graph dependency.
 
@@ -118,7 +120,7 @@ Architecture is based on the [MedCP](https://github.com/BaranziniLab/MedCP) temp
 
 ## Tools
 
-All tool names are namespace-prefixed with `CDW-` at runtime so they coexist with sibling agents (e.g., `UCSFOMOPAgent`) inside a single BioRouter session. The descriptions below are the canonical entry points each tool exposes; for the per-tool flow diagrams see [`docs/agent-flows/02-tool-flows/`](docs/agent-flows/02-tool-flows/).
+All tool names are namespace-prefixed with `CDW-` at runtime so they coexist with sibling agents (e.g., `UCSF OMOP`) inside a single BioRouter session. The descriptions below are the canonical entry points each tool exposes; for the per-tool flow diagrams see [`docs/agent-flows/02-tool-flows/`](docs/agent-flows/02-tool-flows/).
 
 ### Schema Discovery (3)
 
@@ -195,7 +197,7 @@ The server includes three MCP prompts that guide the LLM through common workflow
 
 ## Validation
 
-CDWAgent has been end-to-end validated against the two BAA-covered LLM providers supported at UCSF:
+UCSF CDW has been end-to-end validated against the two BAA-covered LLM providers supported at UCSF:
 
 - **Azure OpenAI GPT-5.2** via the UCSF unified-api endpoint
 - **AWS Bedrock — Sonnet 4.6**
@@ -213,14 +215,14 @@ The eval suite covers cohort identification by structured codes, multi-criteria 
 ### Quick install (uvx)
 
 ```bash
-uvx --from git+https://github.com/BaranziniLab/CDWAgent cdwagent
+uvx --from git+https://github.com/BaranziniLab/biorouter-ucsf-cdw cdwagent
 ```
 
 ### From source
 
 ```bash
-git clone https://github.com/BaranziniLab/CDWAgent.git
-cd CDWAgent
+git clone https://github.com/BaranziniLab/biorouter-ucsf-cdw.git
+cd biorouter-ucsf-cdw
 uv sync
 cp .env.example .env
 # Edit .env locally with your database connection details; do not commit it.
@@ -251,18 +253,18 @@ The server and database default to the UCSF CDW deployment. Set the env vars onl
 
 ## Use with BioRouter
 
-CDWAgent is a standard stdio MCP server, so it registers as a BioRouter **Extension** exactly like UCSFOMOPAgent does — no BioRouter-specific code needed.
+UCSF CDW is a standard stdio MCP server, so it registers as a BioRouter **Extension** exactly like UCSF OMOP does, with no BioRouter-specific code needed.
 
 Use the BRXT installation and configuration commands above. They prompt through
 BioRouter's trusted configuration interface, avoiding passwords in shell arguments
 or hand-written configuration examples. Select a released bundle rather than an
 unpinned Git checkout for reproducible installations.
 
-**Tip — pairing with OMOPAgent:** enable both extensions to translate between the two clinical data representations. Ask BioRouter *"for OMOP person_id 12345, pull lab trends from the CDW side"* and it will call `CDW-crossmap_patient` then `CDW-get_labs`. See [`docs/BIOROUTER.md`](docs/BIOROUTER.md) for operational details (timeouts, malware check, tool-name disambiguation).
+**Tip: pairing with UCSF OMOP:** enable both extensions to translate between the two clinical data representations. Ask BioRouter *"for OMOP person_id 12345, pull lab trends from the CDW side"* and it will call `CDW-crossmap_patient` then `CDW-get_labs`. See [`docs/BIOROUTER.md`](docs/BIOROUTER.md) for operational details (timeouts, malware check, tool-name disambiguation).
 
 ## Context Strategy (LLM dispatch optimization)
 
-CDW Epic Caboodle uses a proprietary schema the LLM does not know from its training data (unlike OMOP CDM, where OHDSI terms are well-known). To minimize roundtrips and context usage, CDWAgent ships schema context at **two layers**:
+CDW Epic Caboodle uses a proprietary schema the LLM does not know from its training data (unlike OMOP CDM, where OHDSI terms are well-known). To minimize roundtrips and context usage, UCSF CDW ships schema context at **two layers**:
 
 1. **MCP `server instructions`** — a concise overview of the 14 most-used tables, patient identifier rules, date-column mapping per fact table, and the cohort subquery pattern. Sent once at session init via `InitializeResult.instructions` (FastMCP feature). BioRouter and other MCP clients fold this into the LLM's system prompt. Net effect: the LLM knows the schema the moment it picks any CDW tool, without a `get_database_overview` roundtrip.
 
@@ -276,7 +278,7 @@ This is the generic pattern for MCPs targeting non-standard schemas. Thin tool d
 
 Schema discovery tools (`get_database_overview`, `describe_table`, `search_schema`) return bounded pages with explicit pagination and description-truncation metadata. Search requires a nonblank keyword. They read from a pre-parsed JSON at [`src/cdwagent/data/schema_reference.json`](src/cdwagent/data/schema_reference.json) (bundled inside the Python package so `uvx` installs work out of the box) — **no database connection is required** for schema exploration. The JSON contains only structural metadata: table names, column names, data types, and descriptions. No patient data, no institutional identifiers.
 
-**The source Epic Caboodle data dictionary (`.xlsx`) is intentionally NOT bundled with this repository.** It is a local governance artifact of each institution. The committed JSON is a derived representation — everything CDWAgent needs at runtime — but the original xlsx stays under institutional control.
+**The source Epic Caboodle data dictionary (`.xlsx`) is intentionally NOT bundled with this repository.** It is a local governance artifact of each institution. The committed JSON is a derived representation: everything UCSF CDW needs at runtime, but the original xlsx stays under institutional control.
 
 If you need to regenerate `src/cdwagent/data/schema_reference.json` from an updated dictionary, obtain the xlsx through your institution's CDW governance channel and run:
 
@@ -385,5 +387,5 @@ Apache-2.0. See `LICENSE` and `NOTICE`.
 ## Acknowledgments
 
 - [**MedCP**](https://github.com/BaranziniLab/MedCP): architecture template by the UCSF Baranzini Lab.
-- [**UCSFOMOPAgent**](https://github.com/BaranziniLab/UCSFOMOPAgent): sibling agent for the OMOP CDM, which CDWAgent is designed to pair with inside BioRouter.
+- [**UCSF OMOP**](https://github.com/BaranziniLab/biorouter-ucsf-omop): sibling agent for the OMOP CDM, which UCSF CDW is designed to pair with inside BioRouter.
 - [**Biorouter**](https://github.com/BaranziniLab/biorouter): the agent framework that coordinates clinical MCP agents. It was derived from the former upstream, whose licence attribution Biorouter's `NOTICE` keeps.
