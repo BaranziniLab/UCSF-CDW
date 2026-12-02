@@ -23,7 +23,7 @@ description: De-identified Epic Caboodle Clinical Data Warehouse (SQL Server)
 
 CDWAgent connects BioRouter to a de-identified **Epic Caboodle Clinical Data Warehouse** (SQL Server) and gives the LLM 21 read-only tools for schema discovery, clinical queries, clinical notes (verbatim and NLP-extracted concepts via cTAKES), cohort building, terminology lookup (ICD/RxNorm/LOINC/CPT), CSV export, and OMOP→CDW patient crossmapping.
 
-It is a sibling of [**UCSFOMOPAgent**](https://github.com/BaranziniLab/UCSFOMOPAgent) — both can be enabled in the same BioRouter session. CDWAgent's `crossmap_patient` tool resolves OMOP `person_id` values to CDW `PatientDurableKey` so the LLM can pivot between the two schemas mid-session.
+It is a sibling of [**UCSFOMOPAgent**](https://github.com/BaranziniLab/biorouter-ucsf-omop) — both can be enabled in the same BioRouter session. CDWAgent's `crossmap_patient` tool resolves OMOP `person_id` values to CDW `PatientDurableKey` so the LLM can pivot between the two schemas mid-session.
 
 - **Repo:** [neuroGB/CDWAgent](https://github.com/neuroGB/CDWAgent)
 - **Type:** `stdio`
@@ -127,4 +127,4 @@ The LLM will call `CDW-crossmap_patient(person_id=12345)` (verifying `birth_date
 
 - [CDWAgent](https://github.com/neuroGB/CDWAgent) — Gianmarco Bellucci, Wanjun Gu
 - Based on [MedCP](https://github.com/BaranziniLab/MedCP) by the UCSF Baranzini Lab
-- Sibling project: [UCSFOMOPAgent](https://github.com/BaranziniLab/UCSFOMOPAgent)
+- Sibling project: [UCSFOMOPAgent](https://github.com/BaranziniLab/biorouter-ucsf-omop)

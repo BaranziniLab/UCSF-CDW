@@ -6,7 +6,7 @@ This document covers the operational details of running CDWAgent inside BioRoute
 
 ## 1. Install
 
-Download `cdwagent.brxt` from the [latest release](https://github.com/BaranziniLab/CDWAgent/releases/latest),
+Download `cdwagent.brxt` from the [latest release](https://github.com/BaranziniLab/biorouter-ucsf-cdw/releases/latest),
 or use the current committed bundle under `extensions/`. In BioRouter choose
 **Extensions → Add extension**, install the bundle, configure the required
 credentials in the trusted dialog, and enable it in the chat.
@@ -37,7 +37,7 @@ using an untracked `.env` file, explicitly load it with
 
 ## 2. Pairing with UCSFOMOPAgent
 
-Install and configure the [UCSFOMOPAgent](https://github.com/BaranziniLab/UCSFOMOPAgent)
+Install and configure the [UCSFOMOPAgent](https://github.com/BaranziniLab/biorouter-ucsf-omop)
 BRXT independently, then enable both extensions in the same BioRouter chat.
 Their default database names differ: CDW uses `CDW_NEW`, OMOP uses `OMOP_DEID`.
 Do not copy one connector's database override into the other by accident.
@@ -112,5 +112,5 @@ Reinstall the released bundle to receive source and skill updates together.
 
 - [BioRouter architecture doc](https://github.com/BaranziniLab/BioRouter/blob/main/documentation/architecture.md)
 - [BioRouter extension config source](https://github.com/BaranziniLab/BioRouter/blob/main/crates/biorouter/src/agents/extension.rs)
-- [UCSFOMOPAgent](https://github.com/BaranziniLab/UCSFOMOPAgent) — the sibling project
+- [UCSFOMOPAgent](https://github.com/BaranziniLab/biorouter-ucsf-omop) — the sibling project
 - [MedCP](https://github.com/BaranziniLab/MedCP) — the architecture template both agents descend from

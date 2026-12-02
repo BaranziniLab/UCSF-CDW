@@ -6,7 +6,7 @@ Developer-facing guide to the CDWAgent codebase. Aimed at contributors working o
 
 **CDWAgent** — An MCP server that connects [BioRouter](https://github.com/BaranziniLab/BioRouter) to a de-identified Epic Caboodle Clinical Data Warehouse via SQL Server. Based on the [MedCP template](https://github.com/BaranziniLab/MedCP) by UCSF Baranzini Lab, with modular architecture, expanded tools, OMOP→CDW patient crossmap, and no knowledge graph. Read-only access only.
 
-Designed as a sibling of [UCSFOMOPAgent](https://github.com/BaranziniLab/UCSFOMOPAgent); both can be enabled in the same BioRouter session.
+Designed as a sibling of [UCSFOMOPAgent](https://github.com/BaranziniLab/biorouter-ucsf-omop); both can be enabled in the same BioRouter session.
 
 **Target users:** Clinical researchers who may not know SQL.
 
